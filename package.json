@@ -1,0 +1,166 @@
+{
+  "name": "line-memo",
+  "displayName": "Line Memo",
+  "description": "Show lines from txt files in the VS Code status bar for vocabulary memorization.",
+  "version": "0.0.4",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:lineMemo.next",
+    "onCommand:lineMemo.previous",
+    "onCommand:lineMemo.reload",
+    "onCommand:lineMemo.toggleRandom",
+    "onCommand:lineMemo.pickDirectory",
+    "onCommand:lineMemo.copyCurrent",
+    "onCommand:lineMemo.refreshExample"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "lineMemo.next",
+        "title": "Line Memo: Next Line"
+      },
+      {
+        "command": "lineMemo.previous",
+        "title": "Line Memo: Previous Line"
+      },
+      {
+        "command": "lineMemo.reload",
+        "title": "Line Memo: Reload Txt Lines"
+      },
+      {
+        "command": "lineMemo.toggleRandom",
+        "title": "Line Memo: Toggle Random Mode"
+      },
+      {
+        "command": "lineMemo.pickDirectory",
+        "title": "Line Memo: Pick Txt Directory"
+      },
+      {
+        "command": "lineMemo.copyCurrent",
+        "title": "Line Memo: Copy Current Word"
+      },
+      {
+        "command": "lineMemo.refreshExample",
+        "title": "Line Memo: Refresh Example Sentence"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "lineMemo.next",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n"
+      },
+      {
+        "command": "lineMemo.previous",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      }
+    ],
+    "configuration": {
+      "title": "Line Memo",
+      "properties": {
+        "lineMemo.directory": {
+          "type": "string",
+          "default": "",
+          "description": "Directory containing .txt files. Relative paths are resolved from the first workspace folder. Use ~/ for your home directory."
+        },
+        "lineMemo.random": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show lines in random order."
+        },
+        "lineMemo.showFileName": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the source txt file name before each line."
+        },
+        "lineMemo.maxLength": {
+          "type": "number",
+          "default": 180,
+          "minimum": 20,
+          "maximum": 1000,
+          "description": "Maximum status bar text length before truncating."
+        },
+        "lineMemo.showExamples": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show an example sentence and Chinese translation after the current line."
+        },
+        "lineMemo.exampleSourceLanguage": {
+          "type": "string",
+          "default": "ja",
+          "enum": [
+            "ja",
+            "en",
+            "auto"
+          ],
+          "description": "Language used when searching example sentences. Use ja for Japanese, en for English, or auto to infer from the current line."
+        },
+        "lineMemo.translationLanguage": {
+          "type": "string",
+          "default": "zh-CN",
+          "description": "Target language for translations."
+        },
+        "lineMemo.googleSearchApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Google Custom Search JSON API key used as a fallback example source."
+        },
+        "lineMemo.googleSearchCx": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Google Programmable Search Engine ID used with lineMemo.googleSearchApiKey."
+        },
+        "lineMemo.googleSearchSites": {
+          "type": "array",
+          "default": [
+            "ejje.weblio.jp",
+            "tatoeba.org",
+            "jisho.org"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Sites used when searching Google for example sentences. Leave empty to search the whole web."
+        },
+        "lineMemo.httpsProxy": {
+          "type": "string",
+          "default": "",
+          "description": "Optional HTTP or HTTPS proxy for example and translation requests, such as http://127.0.0.1:7890."
+        },
+        "lineMemo.requestTimeoutMs": {
+          "type": "number",
+          "default": 8000,
+          "minimum": 1000,
+          "maximum": 30000,
+          "description": "Timeout for online example and translation requests."
+        },
+        "lineMemo.includeBlankLines": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep blank txt lines as memorization items."
+        },
+        "lineMemo.rememberPosition": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remember the current line between VS Code sessions."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "node --check extension.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2"
+  }
+}

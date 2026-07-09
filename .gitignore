@@ -1,0 +1,5 @@
+node_modules/
+*.vsix
+a.txt
+.DS_Store
+npm-debug.log*
