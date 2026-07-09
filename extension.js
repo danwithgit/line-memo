@@ -185,7 +185,8 @@ class LineMemo {
       }
     }
 
-    const text = truncate(displayParts.join('  '), maxLength);
+    const position = `${this.index + 1}/${this.items.length}`;
+    const text = withTrailingPosition(displayParts.join('  '), position, maxLength);
 
     this.status.text = `$(book) ${text}`;
     this.status.tooltip = this.tooltip(this.tooltipBody(item, example));
@@ -668,6 +669,12 @@ function formatExample(example) {
   }
 
   return '';
+}
+
+function withTrailingPosition(text, position, maxLength) {
+  const suffix = `  ${position}`;
+  const bodyMaxLength = Math.max(maxLength - suffix.length, 0);
+  return `${truncate(text, bodyMaxLength)}${suffix}`;
 }
 
 async function readTxtItems(directory, includeBlankLines) {

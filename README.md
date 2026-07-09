@@ -32,7 +32,7 @@
 
 ## 例句和翻译
 
-开启 `lineMemo.showExamples` 后，插件会在当前词汇后面用空格拼接一条例句和中文翻译。例句还没有加载好时不会显示加载提示。
+开启 `lineMemo.showExamples` 后，插件会在当前词汇后面用空格拼接一条例句和中文翻译。例句还没有加载好时不会显示加载提示。状态栏末尾会显示当前进度，例如 `12/300`。
 
 - 例句来源：Tatoeba 公开例句库
 - 备用例句来源：Google Custom Search JSON API

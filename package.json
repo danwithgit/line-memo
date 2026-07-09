@@ -2,7 +2,7 @@
   "name": "line-memo",
   "displayName": "Line Memo",
   "description": "Show lines from txt files in the VS Code status bar for vocabulary memorization.",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "publisher": "local",
   "engines": {
     "vscode": "^1.85.0"
